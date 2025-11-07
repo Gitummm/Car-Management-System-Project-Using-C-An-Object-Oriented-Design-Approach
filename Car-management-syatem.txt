@@ -1,0 +1,130 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+class Car {
+    string brand;
+    string model;
+    int year;
+    double price;
+
+public:
+    void inputDetails() {
+        cout << "Enter car brand: ";
+        cin >> brand;
+        cout << "Enter car model: ";
+        cin >> model;
+        cout << "Enter manufacturing year: ";
+        cin >> year;
+        cout << "Enter price: ";
+        cin >> price;
+    }
+
+    void displayDetails() {
+        cout << "Brand: " << brand << ", Model: " << model
+             << ", Year: " << year << ", Price: $" << price << endl;
+    }
+
+    void updateDetails() {
+        cout << "Update car brand (current: " << brand << "): ";
+        cin >> brand;
+        cout << "Update car model (current: " << model << "): ";
+        cin >> model;
+        cout << "Update manufacturing year (current: " << year << "): ";
+        cin >> year;
+        cout << "Update price (current: $" << price << "): ";
+        cin >> price;
+    }
+};
+
+void addCar(vector<Car>& cars) {
+    Car c;
+    c.inputDetails();
+    cars.push_back(c);
+    cout << "Car added successfully.\n";
+}
+
+void displayCars(const vector<Car>& cars) {
+    if(cars.empty()) {
+        cout << "No cars in inventory.\n";
+        return;
+    }
+    for(size_t i = 0; i < cars.size(); i++) {
+        cout << "[" << i+1 << "] ";
+        cars[i].displayDetails();
+    }
+}
+
+void updateCar(vector<Car>& cars) {
+    if(cars.empty()) {
+        cout << "No cars to update.\n";
+        return;
+    }
+    int index;
+    cout << "Enter car number to update: ";
+    cin >> index;
+    if(index < 1 || index > (int)cars.size()) {
+        cout << "Invalid car number.\n";
+        return;
+    }
+    cars[index-1].updateDetails();
+    cout << "Car details updated.\n";
+}
+
+void deleteCar(vector<Car>& cars) {
+    if(cars.empty()) {
+        cout << "No cars to delete.\n";
+        return;
+    }
+    int index;
+    cout << "Enter car number to delete: ";
+    cin >> index;
+    if(index < 1 || index > (int)cars.size()) {
+        cout << "Invalid car number.\n";
+        return;
+    }
+    cars.erase(cars.begin() + index - 1);
+    cout << "Car deleted from inventory.\n";
+}
+
+void menu() {
+    cout << "\nCar Management System Menu:\n";
+    cout << "1. Add Car\n";
+    cout << "2. Display Cars\n";
+    cout << "3. Update Car Details\n";
+    cout << "4. Delete Car\n";
+    cout << "5. Exit\n";
+    cout << "Enter your choice: ";
+}
+
+int main() {
+    vector<Car> cars;
+    int choice;
+    do {
+        menu();
+        cin >> choice;
+        switch(choice) {
+            case 1:
+                addCar(cars);
+                break;
+            case 2:
+                displayCars(cars);
+                break;
+            case 3:
+                updateCar(cars);
+                break;
+            case 4:
+                deleteCar(cars);
+                break;
+            case 5:
+                cout << "Exiting program...\n";
+                break;
+            default:
+                cout << "Invalid choice. Try again.\n";
+        }
+    } while(choice != 5);
+
+    return 0;
+}
